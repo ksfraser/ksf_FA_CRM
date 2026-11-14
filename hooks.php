@@ -492,6 +492,9 @@ class hooks_ksf_FA_CRM extends hooks {
      * Native FA persons (customer contacts and HRM employees) as a
      * value => label map.
      *
+     * Contact resolution is owned by ksf_FA_Contact; CRM defers to it when
+     * the module is active, falling back to ContactOptionsService otherwise.
+     *
      * @param array      $data Modified by reference; 'options' is populated
      * @param array|null $opts active_only
      * @return array
@@ -501,12 +504,29 @@ class hooks_ksf_FA_CRM extends hooks {
         $autoload = __DIR__ . '/vendor/autoload.php';
         if (!file_exists($autoload)) { return []; }
         require_once $autoload;
+
+        // Defer to ksf_FA_Contact (the owning module) when available.
+        $contactAutoload = dirname(__DIR__) . '/ksf_FA_Contact/vendor/autoload.php';
+        if (file_exists($contactAutoload)) {
+            require_once $contactAutoload;
+            $service = new \Ksfraser\FrontAccounting\Contact\Service\ContactService();
+            $contacts = $service->search('', 1000, isset($opts['active_only']) ? (bool) $opts['active_only'] : true);
+            $options = array();
+            foreach ($contacts as $contact) {
+                $options[(string) $contact->id] = $contact->getDisplayName();
+            }
+            return $data['options'] = $options;
+        }
+
         $service = new \ksfraser\FrontAccounting\CRM\Service\ContactOptionsService();
         return $service->hookGetContactOptions($data, $opts);
     }
 
     /**
      * Native FA persons as option records with selection state.
+     *
+     * Contact resolution is owned by ksf_FA_Contact; CRM defers to it when
+     * the module is active, falling back to ContactOptionsService otherwise.
      *
      * @param array      $data Modified by reference; 'options' is populated
      * @param array|null $opts active_only, blank_label, format, selected_id
@@ -517,6 +537,30 @@ class hooks_ksf_FA_CRM extends hooks {
         $autoload = __DIR__ . '/vendor/autoload.php';
         if (!file_exists($autoload)) { return []; }
         require_once $autoload;
+
+        // Defer to ksf_FA_Contact (the owning module) when available.
+        $contactAutoload = dirname(__DIR__) . '/ksf_FA_Contact/vendor/autoload.php';
+        if (file_exists($contactAutoload)) {
+            require_once $contactAutoload;
+            $service = new \Ksfraser\FrontAccounting\Contact\Service\ContactService();
+            $contacts = $service->search('', 1000, isset($opts['active_only']) ? (bool) $opts['active_only'] : true);
+            $blankLabel = isset($opts['blank_label']) ? (string) $opts['blank_label'] : '';
+            $format = isset($opts['format']) ? (string) $opts['format'] : '{name} {name2}';
+            $selectedId = isset($data['selected_id']) ? (int) $data['selected_id'] : null;
+            $options = array();
+            if ($blankLabel !== '') {
+                $options[] = array('value' => '', 'label' => $blankLabel, 'selected' => false);
+            }
+            foreach ($contacts as $contact) {
+                $options[] = array(
+                    'value' => (string) $contact->id,
+                    'label' => $contact->getDisplayName(),
+                    'selected' => $selectedId !== null && (int) $contact->id === $selectedId,
+                );
+            }
+            return $data['options'] = $options;
+        }
+
         $service = new \ksfraser\FrontAccounting\CRM\Service\ContactOptionsService();
         return $service->hookGetContactOptionsHtmlOptions($data, $opts);
     }
