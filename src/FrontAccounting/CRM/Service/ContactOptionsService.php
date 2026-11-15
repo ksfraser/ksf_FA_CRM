@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ksfraser\FrontAccounting\CRM\Service;
 
+use ksfraser\FrontAccounting\Common\ContactResolver\ContactListGateway;
+
 /**
  * Read-only listing of native FA contacts, for other modules' dropdowns.
  *
@@ -13,10 +15,17 @@ namespace ksfraser\FrontAccounting\CRM\Service;
  * why this deliberately does not read the legacy flat ksf_crm_contacts table.
  *
  * @BABOK Related: FR-NT-001-002
- * @since 1.1.0
+ * @since   1.1.0
  */
 class ContactOptionsService
 {
+    /** @var ContactListGateway Gateway for native FA person table lookups */
+    private $contacts;
+
+    public function __construct(?ContactListGateway $contacts = null)
+    {
+        $this->contacts = $contacts ?? new ContactListGateway();
+    }
     /**
      * Contacts as id => display label.
      *
@@ -30,7 +39,7 @@ class ContactOptionsService
     public function getHtmlOptions(
         bool $activeOnly = true,
         string $blankLabel = '',
-        string $format = '{name}',
+        string $format = '{name} {name2}',
         ?int $selectedId = null
     ): array {
         $options = array();
@@ -62,7 +71,7 @@ class ContactOptionsService
         $map = array();
 
         foreach ($this->listContacts($activeOnly) as $contact) {
-            $map[(string) $contact['id']] = $this->formatLabel($contact, '{name}');
+            $map[(string) $contact['id']] = $this->formatLabel($contact, '{name} {name2}');
         }
 
         return $map;
@@ -89,35 +98,7 @@ class ContactOptionsService
      */
     private function listContacts(bool $activeOnly): array
     {
-        if (!function_exists('db_query') || !defined('TB_PREF')) {
-            return array();
-        }
-
-        if (function_exists('check_table') && !check_table('crm_persons', TB_PREF)) {
-            return array();
-        }
-
-        $sql = 'SELECT id, name, email FROM ' . TB_PREF . 'crm_persons';
-
-        if ($activeOnly) {
-            $sql .= ' WHERE inactive = 0';
-        }
-
-        $sql .= ' ORDER BY name';
-
-        $result = db_query($sql);
-
-        if ($result === false || !function_exists('db_fetch_assoc')) {
-            return array();
-        }
-
-        $rows = array();
-
-        while ($row = db_fetch_assoc($result)) {
-            $rows[] = $row;
-        }
-
-        return $rows;
+        return $this->contacts->listContacts($activeOnly);
     }
 
     /**
@@ -129,10 +110,11 @@ class ContactOptionsService
     private function formatLabel(array $contact, string $format): string
     {
         return str_replace(
-            array('{id}', '{name}', '{email}'),
+            array('{id}', '{name}', '{name2}', '{email}'),
             array(
                 (string) $contact['id'],
                 (string) $contact['name'],
+                (string) ($contact['name2'] ?? ''),
                 (string) ($contact['email'] ?? ''),
             ),
             $format
@@ -169,7 +151,7 @@ class ContactOptionsService
         return $data['options'] = $this->getHtmlOptions(
             (bool) ($opts['active_only'] ?? ($data['active_only'] ?? true)),
             (string) ($opts['blank_label'] ?? ($data['blank_label'] ?? '')),
-            (string) ($opts['format'] ?? ($data['format'] ?? '{name}')),
+            (string) ($opts['format'] ?? ($data['format'] ?? '{name} {name2}')),
             isset($data['selected_id']) ? (int) $data['selected_id'] : null
         );
     }

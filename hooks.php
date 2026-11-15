@@ -38,6 +38,20 @@ class hooks_ksf_FA_CRM extends hooks {
     }
 
     /**
+     * crm_register_tabs responder — allows sub-modules (ksf_FA_Customer,
+     * ksf_FA_Contact, etc.) to register their tabs with CRM.
+     *
+     * @param array &$data Modified by reference; 'tabs' array is appended to.
+     */
+    function crm_register_tabs(&$data) {
+        if (!isset($data['tabs']) || !is_array($data['tabs'])) {
+            $data['tabs'] = [];
+        }
+        // CRM core tabs are already registered in CrmAppShell::registerCoreTabs(),
+        // so CRM itself does not contribute additional tabs here.
+    }
+
+    /**
      * Define security areas and sections.
      *
      * @return array [0] => $security_areas, [1] => $security_sections
