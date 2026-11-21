@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ksfraser\FrontAccounting\CRM\Service;
 
-use ksfraser\FrontAccounting\Common\ContactResolver\ContactListGateway;
+use ksfraser\FrontAccounting\CRM\Repository\ContactListGateway;
 
 /**
  * Read-only listing of native FA contacts, for other modules' dropdowns.
@@ -109,7 +109,7 @@ class ContactOptionsService
      */
     private function formatLabel(array $contact, string $format): string
     {
-        return str_replace(
+        return trim(str_replace(
             array('{id}', '{name}', '{name2}', '{email}'),
             array(
                 (string) $contact['id'],
@@ -118,7 +118,7 @@ class ContactOptionsService
                 (string) ($contact['email'] ?? ''),
             ),
             $format
-        );
+        ));
     }
 
     // ─── Hook responders ────────────────────────────────────────────────

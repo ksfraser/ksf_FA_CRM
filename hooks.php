@@ -578,6 +578,44 @@ class hooks_ksf_FA_CRM extends hooks {
         $service = new \ksfraser\FrontAccounting\CRM\Service\ContactOptionsService();
         return $service->hookGetContactOptionsHtmlOptions($data, $opts);
     }
+
+    /**
+     * getAssignedCustomersForUser responder.
+     *
+     * Returns the list of customer IDs the given user is responsible for,
+     * used by ksf_FA_SupportTickets to scope Customer Service Reps to their
+     * assigned customers.
+     *
+     * Payload in:  ['user_id' => int]
+     * Payload out: ['customer_ids' => int[]]
+     *
+     * Falls back to an empty array when no assignment data is configured,
+     * which means a CSR with SA_ksf_FA_SupportTicketsREAD_ASSIGNED will see
+     * no tickets until their assignments are populated.
+     *
+     * @param array &$data Modified by reference; 'customer_ids' is set.
+     * @param array|null $opts
+     */
+    public function getAssignedCustomersForUser(&$data, $opts = null)
+    {
+        $userId = isset($data['user_id']) ? (int)$data['user_id'] : 0;
+        $customerIds = [];
+
+        // Defer to territory/sales-rep assignment when those tables exist.
+        if (function_exists('db_query') && defined('TB_PREF')) {
+            $sql = 'SELECT customer_id FROM ' . TB_PREF . 'crm_customer_assignments'
+                . ' WHERE assigned_to = ' . (int)$userId
+                . ' AND is_active = 1';
+            $result = db_query($sql, 'Could not query customer assignments');
+            if ($result) {
+                while ($row = db_fetch($result)) {
+                    $customerIds[] = (int)$row['customer_id'];
+                }
+            }
+        }
+
+        $data['customer_ids'] = $customerIds;
+    }
 }
 
 class crm_app extends application {
