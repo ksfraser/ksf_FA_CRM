@@ -63,7 +63,7 @@ class hooks_ksf_FA_CRM extends hooks {
         $security_areas['SA_KSF_CRM_CUSTOMER'] = array(SS_KSF_CRM | 2, _("CRM Customers"));
         $security_areas['SA_KSF_CRM_OPPORTUNITY'] = array(SS_KSF_CRM | 3, _("CRM Opportunities"));
         $security_areas['SA_KSF_CRM_SETUP'] = array(SS_KSF_CRM | 5, _("CRM Setup"));
-        $security_areas['SA_TERRITORY'] = array(SS_KSF_CRM | 7, _("Territories"));
+        $security_areas['SA_KSF_TERRITORY'] = array(SS_KSF_CRM | 7, _("Territories"));
         $security_areas['SA_KSF_CRM_EMAIL_ACCOUNT'] = array(SS_KSF_CRM | 12, _("CRM Email Accounts"));
         $security_areas['SA_KSF_CRM_TAGS'] = array(SS_KSF_CRM | 13, _("CRM Tags"));
         $security_areas['SA_KSF_CRM_GEDCOM'] = array(SS_KSF_CRM | 14, _("GEDCOM Import/Export"));
