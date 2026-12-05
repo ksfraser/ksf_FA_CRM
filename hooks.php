@@ -17,7 +17,7 @@ if (file_exists(__DIR__ . '/bootstrap.php')) {
     require_once __DIR__ . '/bootstrap.php';
 }
 
-define('SS_CRM', 114 << 8);
+define('SS_KSF_CRM', 114 << 8);
 
 require_once dirname(__FILE__) . '/includes/crm_tags.inc';
 
@@ -57,22 +57,22 @@ class hooks_ksf_FA_CRM extends hooks {
      * @return array [0] => $security_areas, [1] => $security_sections
      */
     function install_access() {
-        $security_sections[SS_CRM] = _("CRM Management");
+        $security_sections[SS_KSF_CRM] = _("CRM Management");
 
-        $security_areas['SA_CRM_DASHBOARD'] = array(SS_CRM | 1, _("CRM Dashboard"));
-        $security_areas['SA_CRM_CUSTOMER'] = array(SS_CRM | 2, _("CRM Customers"));
-        $security_areas['SA_CRM_OPPORTUNITY'] = array(SS_CRM | 3, _("CRM Opportunities"));
-        $security_areas['SA_CRM_SETUP'] = array(SS_CRM | 5, _("CRM Setup"));
-        $security_areas['SA_TERRITORY'] = array(SS_CRM | 7, _("Territories"));
-        $security_areas['SA_CRM_EMAIL_ACCOUNT'] = array(SS_CRM | 12, _("CRM Email Accounts"));
-        $security_areas['SA_CRM_TAGS'] = array(SS_CRM | 13, _("CRM Tags"));
-        $security_areas['SA_CRM_GEDCOM'] = array(SS_CRM | 14, _("GEDCOM Import/Export"));
-        $security_areas['SA_CRM_ORG_CHART'] = array(SS_CRM | 15, _("Organization Chart"));
-        $security_areas['SA_CRM_LIFE_EVENTS'] = array(SS_CRM | 16, _("Life Events"));
-        $security_areas['SA_CRM_PERSON_ACCOUNT_ROLES'] = array(SS_CRM | 17, _("Person Account Roles"));
-        $security_areas['SA_CRM_ACCOUNT_RELATIONSHIPS'] = array(SS_CRM | 18, _("Account Relationships"));
-        $security_areas['SA_CRM_CONTACT_RELATIONSHIPS'] = array(SS_CRM | 19, _("Contact Relationships"));
-        $security_areas['SA_CRM_REPORTS'] = array(SS_CRM | 20, _("CRM Reports"));
+        $security_areas['SA_KSF_CRM_DASHBOARD'] = array(SS_KSF_CRM | 1, _("CRM Dashboard"));
+        $security_areas['SA_KSF_CRM_CUSTOMER'] = array(SS_KSF_CRM | 2, _("CRM Customers"));
+        $security_areas['SA_KSF_CRM_OPPORTUNITY'] = array(SS_KSF_CRM | 3, _("CRM Opportunities"));
+        $security_areas['SA_KSF_CRM_SETUP'] = array(SS_KSF_CRM | 5, _("CRM Setup"));
+        $security_areas['SA_TERRITORY'] = array(SS_KSF_CRM | 7, _("Territories"));
+        $security_areas['SA_KSF_CRM_EMAIL_ACCOUNT'] = array(SS_KSF_CRM | 12, _("CRM Email Accounts"));
+        $security_areas['SA_KSF_CRM_TAGS'] = array(SS_KSF_CRM | 13, _("CRM Tags"));
+        $security_areas['SA_KSF_CRM_GEDCOM'] = array(SS_KSF_CRM | 14, _("GEDCOM Import/Export"));
+        $security_areas['SA_KSF_CRM_ORG_CHART'] = array(SS_KSF_CRM | 15, _("Organization Chart"));
+        $security_areas['SA_KSF_CRM_LIFE_EVENTS'] = array(SS_KSF_CRM | 16, _("Life Events"));
+        $security_areas['SA_KSF_CRM_PERSON_ACCOUNT_ROLES'] = array(SS_KSF_CRM | 17, _("Person Account Roles"));
+        $security_areas['SA_KSF_CRM_ACCOUNT_RELATIONSHIPS'] = array(SS_KSF_CRM | 18, _("Account Relationships"));
+        $security_areas['SA_KSF_CRM_CONTACT_RELATIONSHIPS'] = array(SS_KSF_CRM | 19, _("Contact Relationships"));
+        $security_areas['SA_KSF_CRM_REPORTS'] = array(SS_KSF_CRM | 20, _("CRM Reports"));
 
         return array($security_areas, $security_sections);
     }
@@ -636,7 +636,7 @@ class crm_app extends application {
              ->addItem('territories',       _("Territories"),       MENU_SETTINGS)
              ->addItem('tags',              _("Tags"),              MENU_SETTINGS);
 
-        $menu->registerWithApp($this, 'SA_CRM_DASHBOARD');
+        $menu->registerWithApp($this, 'SA_KSF_CRM_DASHBOARD');
 
         $this->add_extensions();
     }
