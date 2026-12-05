@@ -62,14 +62,8 @@ class hooks_ksf_FA_CRM extends hooks {
         $security_areas['SA_CRM_DASHBOARD'] = array(SS_CRM | 1, _("CRM Dashboard"));
         $security_areas['SA_CRM_CUSTOMER'] = array(SS_CRM | 2, _("CRM Customers"));
         $security_areas['SA_CRM_OPPORTUNITY'] = array(SS_CRM | 3, _("CRM Opportunities"));
-        $security_areas['SA_CRM_COMMUNICATION'] = array(SS_CRM | 4, _("CRM Communications"));
         $security_areas['SA_CRM_SETUP'] = array(SS_CRM | 5, _("CRM Setup"));
-        $security_areas['SA_CUSTOMER_TYPE'] = array(SS_CRM | 6, _("Customer Types"));
         $security_areas['SA_TERRITORY'] = array(SS_CRM | 7, _("Territories"));
-        $security_areas['SA_CRM_LEAD'] = array(SS_CRM | 8, _("CRM Leads"));
-        $security_areas['SA_CRM_QUOTE'] = array(SS_CRM | 9, _("CRM Quotes"));
-        $security_areas['SA_CRM_REALM'] = array(SS_CRM | 10, _("CRM Realms"));
-        $security_areas['SA_CRM_MEETING'] = array(SS_CRM | 11, _("CRM Meetings"));
         $security_areas['SA_CRM_EMAIL_ACCOUNT'] = array(SS_CRM | 12, _("CRM Email Accounts"));
         $security_areas['SA_CRM_TAGS'] = array(SS_CRM | 13, _("CRM Tags"));
         $security_areas['SA_CRM_GEDCOM'] = array(SS_CRM | 14, _("GEDCOM Import/Export"));
