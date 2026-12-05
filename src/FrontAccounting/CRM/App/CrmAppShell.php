@@ -12,9 +12,14 @@ use ksfraser\FrontAccounting\CRM\Controller\CommunicationsTabController;
 use ksfraser\FrontAccounting\CRM\Controller\ContactsTabController;
 use ksfraser\FrontAccounting\CRM\Controller\CustomerTypesTabController;
 use ksfraser\FrontAccounting\CRM\Controller\CustomersTabController;
+use ksfraser\FrontAccounting\CRM\Controller\DashboardTabController;
 use ksfraser\FrontAccounting\CRM\Controller\LeadsTabController;
 use ksfraser\FrontAccounting\CRM\Controller\MeetingsTabController;
+use ksfraser\FrontAccounting\CRM\Controller\OpportunitiesTabController;
 use ksfraser\FrontAccounting\CRM\Controller\QuotesTabController;
+use ksfraser\FrontAccounting\CRM\Controller\RealmsTabController;
+use ksfraser\FrontAccounting\CRM\Controller\TagsTabController;
+use ksfraser\FrontAccounting\CRM\Controller\TerritoriesTabController;
 
 /**
  * CrmAppShell — CRM application shell SRP.
@@ -78,13 +83,17 @@ class CrmAppShell extends AbstractAppShell
         $admin = ['group' => self::ADMIN_GROUP];
 
         $tabs = [
-            ['key' => 'dashboard',      'label' => '&Dashboard',      'page' => 'dashboard.php',  'security' => 'SA_CRM_DASHBOARD'],
+            ['key' => 'dashboard',      'label' => '&Dashboard',      'controller' => DashboardTabController::class,     'security' => 'SA_CRM_DASHBOARD'],
             ['key' => 'contacts',       'label' => 'Contacts',        'controller' => ContactsTabController::class,     'security' => 'SA_CRM_CONTACT_RELATIONSHIPS'],
             ['key' => 'customers',      'label' => 'Customers',       'controller' => CustomersTabController::class,    'security' => 'SA_CRM_CUSTOMER'],
             ['key' => 'leads',          'label' => 'Leads',           'controller' => LeadsTabController::class,          'security' => 'SA_CRM_LEAD'],
             ['key' => 'communications', 'label' => 'Communications',  'controller' => CommunicationsTabController::class, 'security' => 'SA_CRM_COMMUNICATION'],
             ['key' => 'meetings',       'label' => 'Meetings',        'controller' => MeetingsTabController::class,       'security' => 'SA_CRM_MEETING'],
             ['key' => 'quotes',         'label' => 'Quotes',          'controller' => QuotesTabController::class,         'security' => 'SA_CRM_QUOTE'],
+            ['key' => 'opportunities',  'label' => 'Opportunities',   'controller' => OpportunitiesTabController::class,  'security' => 'SA_CRM_OPPORTUNITY'],
+            ['key' => 'territories',    'label' => 'Territories',     'controller' => TerritoriesTabController::class,    'security' => 'SA_KSF_TERRITORY',       'options' => $admin],
+            ['key' => 'crm_tags',       'label' => 'Tags',            'controller' => TagsTabController::class,           'security' => 'SA_CRM_TAGS',              'options' => $admin],
+            ['key' => 'realms',         'label' => 'Realms',          'controller' => RealmsTabController::class,         'security' => 'SA_CRM_REALM',             'options' => $admin],
             ['key' => 'customer_types', 'label' => 'Customer Types',  'controller' => CustomerTypesTabController::class, 'security' => 'SA_CUSTOMER_TYPE',     'options' => $admin],
         ];
 
