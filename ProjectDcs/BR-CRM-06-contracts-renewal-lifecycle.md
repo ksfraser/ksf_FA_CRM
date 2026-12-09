@@ -135,3 +135,9 @@ user:  active->terminated [reason required]; active->expired (auto, end passed)
 - C6 gap; complements H9 (employment contracts) on the commercial side —
   both are S6 (artifacts)-adjacent but track lifecycle independently of
   documents.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-006-001-track-contracts-and-renewals.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-004-read-crm-dashboards-and-kpis.md`
+**Tests:** UAT-CRM-020

@@ -131,3 +131,9 @@ remaining rows still create the order. Gap list shown on quote page.
   C8 (accept/convert as activity-chain events)
 - C4 gap; closes the C1 funnel loop (lead→opp→quote→order) — the first
   CRM BR that crosses into FA's financial core.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-003-001-convert-approved-quote-to-sales-order.md`
+**Tests:** UAT-CRM-017

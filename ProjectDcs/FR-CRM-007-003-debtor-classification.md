@@ -46,3 +46,9 @@ Native `debtors_master` has no such column, and must not be ALTERed.
 
 Per-person authorisation on a shared account (which child may rent which title)
 — an accounting/permissions question, not a CRM attribute.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-007-002-family-account-contacts.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-009-001-classify-accounts-capture-consent-and-migrate-legacy-stores.md`
+**Tests:** UAT-CRM-002, UAT-CRM-022

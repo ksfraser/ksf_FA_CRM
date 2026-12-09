@@ -27,3 +27,9 @@ active employee, that is authoritative signal the person is EXTERNAL
 - ARI: attendee = known contact, no employment -> classified external.
 - AZZ: unknown email -> unclassified (no opinion).
 - BON: attendee = contact WITH employment -> CRM stays silent (HRM decides).
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-007-001-contact-classification.md`
+**Tests:** UAT-CRM-001

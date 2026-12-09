@@ -130,3 +130,9 @@ renders this — one append-only chain the whole module shares.
 - C8 gap; final CRM BR — the commercial-actions history + automation parity
   with SuiteCRM LogicHooks/WorkFlows (the "activity stream" the gap doc
   names), closing all 20 roadmap items.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-008-001-automate-and-chain-crm-activities.md`
+**Tests:** UAT-CRM-021

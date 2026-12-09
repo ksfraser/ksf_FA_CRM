@@ -147,3 +147,9 @@ The business requires:
   (classification), FR-CRM-007-004 (consent), UC-CRM-007-002, UC-CRM-007-003.
 - #22 (opportunity enrichment) and #28 (quote field types) are independent of
   this BR and are not blocked by it.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-004-001-run-a-marketing-campaign.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-001-contact-classification.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-002-family-account-contacts.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-003-consent-resolution.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-009-001-classify-accounts-capture-consent-and-migrate-legacy-stores.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-004-promote-a-family-member-to-their-own-account.md`
+**Tests:** UAT-CRM-001, UAT-CRM-002, UAT-CRM-003, UAT-CRM-022

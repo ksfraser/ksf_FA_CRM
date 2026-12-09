@@ -184,3 +184,9 @@ balances.
 - **Related CRM requirement:** `BR-CRM-09` (consent — the promotion does not
   change it).
 - **Use case:** `UC-CRM-011-004-promote-a-family-member-to-their-own-account.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-004-promote-a-family-member-to-their-own-account.md`
+**Tests:** UAT-CRM-008

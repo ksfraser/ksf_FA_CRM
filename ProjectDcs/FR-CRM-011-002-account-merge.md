@@ -194,3 +194,9 @@ absorbed account; any contact-detail change; per-role default contact details
 - **CRM narrative:** `PARTY-ACCOUNT-MODEL-NOTES.md` §1.2.
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md` (**I4**).
 - **Use case:** `UC-CRM-011-001-merge-two-accounts-on-marriage.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-001-merge-two-accounts-on-marriage.md`
+**Tests:** UAT-CRM-005

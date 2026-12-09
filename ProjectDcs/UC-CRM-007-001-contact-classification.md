@@ -43,3 +43,10 @@ not assigned to.
 3. CRM never writes to any timesheet or expense table.
 4. If no CRM contacts match, the responder returns `$opts` unchanged.
 5. CRM never reads or writes to another module's tables.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Children:** _none_
+**Requirements covered:** BR-007, FR-CRM-007-001, FR-TIME-007-002
+**Tests:** UAT-CRM-001

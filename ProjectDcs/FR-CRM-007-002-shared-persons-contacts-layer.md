@@ -280,3 +280,9 @@ they are now specified.
   shared display/entry SRP is proven here by the native `contacts` UI and
   `simple_crud`; applying that to Email Accounts is its own change.
 - **#16/#17/#18** — already landed (Cluster C).
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-007-002-family-account-contacts.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-003-consent-resolution.md`
+**Tests:** UAT-CRM-002

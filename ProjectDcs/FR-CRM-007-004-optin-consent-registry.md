@@ -69,3 +69,9 @@ Consent here is **opt-in**. Absent record ⇒ not marketable.
 
 Minor/guardian consent flows; re-permissioning campaigns; honour-list UI; proof
 artefact retention. See BR-CRM-09 §Scope.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-007-002-family-account-contacts.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-003-consent-resolution.md`
+**Tests:** UAT-CRM-002, UAT-CRM-003

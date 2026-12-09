@@ -165,3 +165,9 @@ here so that it is not left to the implementer by accident.
 - **CRM narrative:** `PARTY-ACCOUNT-MODEL-NOTES.md` §1.8.
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md` (**I3**).
 - **Use case:** `UC-CRM-011-005-soft-link-two-related-accounts.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-001-merge-two-accounts-on-marriage.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-002-split-a-household-account-on-divorce.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-003-spin-off-and-sell-a-subsidiary.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-005-soft-link-two-related-accounts.md`
+**Tests:** UAT-CRM-009

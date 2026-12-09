@@ -66,3 +66,10 @@ addresses and their own consent records.
    `debtor_ref`, the merge was refused and nothing was written.
 9. A contact that held the same role on both accounts was resolved explicitly:
    the absorbed role row was **ended**, not duplicated and not deleted.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-011, FR-CRM-011-001, FR-CRM-011-002, FR-CRM-011-006
+**Tests:** UAT-CRM-004, UAT-CRM-005

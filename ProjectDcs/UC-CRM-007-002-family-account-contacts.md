@@ -57,3 +57,10 @@ of the account's consent.
    debtor is `F` (FR-CRM-007-004 §7).
 7. With the customer filter on "ALL", the entry form is unavailable rather than
    allowing a contact to be attached to no one.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-09, FR-CRM-007-002, FR-CRM-007-003, FR-CRM-007-004
+**Tests:** UAT-CRM-002

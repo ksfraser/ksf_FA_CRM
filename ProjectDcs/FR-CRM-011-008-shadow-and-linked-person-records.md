@@ -216,3 +216,9 @@ this requirement's `card merge` / `person merge` / `account merge` distinction
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md` (**I6**,
   **I7**).
 - **Use case:** `UC-CRM-011-007-clone-a-contact-card-for-a-second-role.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-002-split-a-household-account-on-divorce.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-004-promote-a-family-member-to-their-own-account.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-006-associate-a-person-with-an-organisation.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-007-clone-a-contact-card-for-a-second-role.md`
+**Tests:** UAT-CRM-011

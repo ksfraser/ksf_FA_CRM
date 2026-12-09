@@ -53,3 +53,10 @@ either side — without being merged and without any data moving between them.
 6. The "accounts this person touches" question is answered by a **derived**
    query, and no stored row duplicates it.
 7. Exactly one event record was written.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-011, FR-CRM-011-001, FR-CRM-011-006
+**Tests:** UAT-CRM-009

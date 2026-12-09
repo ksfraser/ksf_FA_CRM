@@ -114,3 +114,9 @@ directory from the refactor, which makes the stale map look plausible.
 - FR-CRM-010-001 — front controller adoption
 - FR-CRM-010-002 — deployed vendor integrity / the 500s
 - Implemented by: `src/FrontAccounting/CRM/App/CrmFrontController.php` (new, 156 lines), `index.php` (68 → 93 lines), `tests/Unit/CrmFrontControllerTest.php` (new, 16 cases), `composer.lock` (v1.0.12 → v1.0.14)
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-010-001-adopt-front-controller-and-verify-vendor-health.md`
+**Tests:** UAT-CRM-023

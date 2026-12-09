@@ -110,3 +110,9 @@ and it is **not** reachable from CRM's `ClassLoader`. Pre-existing, proved by a
 files from a Composer-managed package creates drift the next `composer install`
 silently reintroduces. **The fix belongs in `ksfraser/html`'s packaging
 (`.gitattributes` `export-ignore`), not in CRM.**
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-010-front-controller-adoption-and-vendor-health.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-010-001-adopt-front-controller-and-verify-vendor-health.md`
+**Tests:** UAT-CRM-023

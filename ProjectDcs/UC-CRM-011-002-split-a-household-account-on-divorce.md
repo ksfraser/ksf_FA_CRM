@@ -74,3 +74,10 @@ March". The family's **shared mailbox** must remain on the household account
    deleted.
 9. The household party still exists and still holds Jane as a member.
 10. Exactly one event record was written.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-011, FR-CRM-011-001, FR-CRM-011-003, FR-CRM-011-006, FR-CRM-011-008
+**Tests:** UAT-CRM-006

@@ -135,3 +135,9 @@ CREATE TABLE IF NOT EXISTS `0_fa_crm_campaign_sends` (  -- append-only
   BR-CRM-01/C7 (attribution + reporting), BR-COM-01 (list criteria)
 - C2 gap; campaign→lead→opp funnel attribution is the marketing→pipeline
   bridge the other suites have.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-004-001-run-a-marketing-campaign.md`
+**Tests:** UAT-CRM-018

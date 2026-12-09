@@ -89,3 +89,9 @@ numbering, tax, and persistence stay in native FA routines.
   *sent* after approval?
 - Multi-currency: native quotes are single-currency; confirm no multi-currency
   requirement for CRM quotes.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-03-quote-to-order-conversion.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-003-001-convert-approved-quote-to-sales-order.md`
+**Tests:** UAT-CRM-017

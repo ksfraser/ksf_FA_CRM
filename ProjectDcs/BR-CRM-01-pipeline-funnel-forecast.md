@@ -144,3 +144,9 @@ history rows = stage history (value, at) — the audit the forecast trusts
   (quote→order after won)
 - C1 gap; first CRM BR — establishes the pipeline pattern the other C-BRs
   consume.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-001-001-manage-sales-pipeline-funnel-and-forecast.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-007-004-read-crm-dashboards-and-kpis.md`
+**Tests:** UAT-CRM-014

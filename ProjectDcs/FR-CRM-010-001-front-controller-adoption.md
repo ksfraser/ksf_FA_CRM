@@ -136,3 +136,9 @@ See BR-CRM-010 ARI-1 … ARI-4, ARI-7 … ARI-10, ARI-12. Specifically:
    the time of the code change — it is hardlinked across the module repos and
    follows the intentional-write ritual, so it is a cross-repo edit, not a local
    one.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-010-front-controller-adoption-and-vendor-health.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-010-001-adopt-front-controller-and-verify-vendor-health.md`
+**Tests:** UAT-CRM-023

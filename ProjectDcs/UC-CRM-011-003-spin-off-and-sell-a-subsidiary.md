@@ -77,3 +77,10 @@ answer, for both events, *when did this happen* and *who was involved*.
    and each names its actor and its date.
 10. The CRM's account screen shows the subsidiary as a **spin-off**, visibly
     distinct from an ownership relationship.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-011, FR-CRM-011-001, FR-CRM-011-004, FR-CRM-011-006, FR-CRM-011-007
+**Tests:** UAT-CRM-007

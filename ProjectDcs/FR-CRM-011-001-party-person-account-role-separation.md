@@ -194,3 +194,9 @@ in the CRM); cross-company person identity.
 - **Decision:** `~/Documents/ksf_Architecture_Docs/ADR/ADR-004-party-account-lifecycle-model.md`.
 - **CRM narrative:** `PARTY-ACCOUNT-MODEL-NOTES.md`.
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-001-merge-two-accounts-on-marriage.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-002-split-a-household-account-on-divorce.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-003-spin-off-and-sell-a-subsidiary.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-004-promote-a-family-member-to-their-own-account.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-005-soft-link-two-related-accounts.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-006-associate-a-person-with-an-organisation.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-007-clone-a-contact-card-for-a-second-role.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-008-map-external-customer-attributes.md`
+**Tests:** UAT-CRM-004, UAT-CRM-012

@@ -138,3 +138,9 @@ same `thread_key` so IN replies append.
   job), C7 (dashboard), C8 (ticket activities in the chain)
 - C5 gap; completes the service triangle with C3 (mailbox) and C4
   (quote→order) — post-sales service loop.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-005-001-work-a-helpdesk-ticket.md`
+**Tests:** UAT-CRM-019

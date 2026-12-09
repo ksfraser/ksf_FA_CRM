@@ -79,3 +79,10 @@ must **report** that pair, not silently accept it and not silently repair it.
 10. The card merge, the person merge and the account merge are three distinct
     operations in the UI; the reviewer in step 11 could not have triggered an
     account merge by mistake.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-011, FR-CRM-011-001, FR-CRM-011-008
+**Tests:** UAT-CRM-011

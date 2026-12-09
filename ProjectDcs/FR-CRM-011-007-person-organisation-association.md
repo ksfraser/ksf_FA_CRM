@@ -40,7 +40,7 @@ modules each created its own local employee directory
 `0_ksf_projectmanagement_employees`), *one person who travels, is rostered, is
 on a team and is in training is now seven employees* — with no shared key, and
 each directory row carrying its own copy of the name and email
-(`Contact_Ambiguity_Review_2026-10.md` §6).
+(`~/Documents/ksf_Architecture_Docs/Contact_Ambiguity_Review_2026-10.md` §6).
 
 The person's hats are the same problem wearing different hats. The fix is a
 **membership with a role**, not another copy of the person.
@@ -188,3 +188,9 @@ reads); verifying a person's identity against a company register.
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md` (**I3**,
   **I6**).
 - **Use case:** `UC-CRM-011-006-associate-a-person-with-an-organisation.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-003-spin-off-and-sell-a-subsidiary.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-006-associate-a-person-with-an-organisation.md`
+**Tests:** UAT-CRM-010

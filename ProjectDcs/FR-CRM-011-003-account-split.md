@@ -173,3 +173,9 @@ household party; merging or dissolving the people involved.
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md` (**I4**,
   **I8**).
 - **Use case:** `UC-CRM-011-002-split-a-household-account-on-divorce.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-002-split-a-household-account-on-divorce.md`
+**Tests:** UAT-CRM-006

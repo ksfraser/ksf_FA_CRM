@@ -168,3 +168,9 @@ answer); automatic sale processing; consolidation reporting.
 - **CRM narrative:** `PARTY-ACCOUNT-MODEL-NOTES.md` §1.4.
 - **CRM incomplete handling:** `PARTY-ACCOUNT-MODEL-INCOMPLETE-HANDLING.md` (**I8**).
 - **Use case:** `UC-CRM-011-003-spin-off-and-sell-a-subsidiary.md`.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-003-spin-off-and-sell-a-subsidiary.md`
+**Tests:** UAT-CRM-007

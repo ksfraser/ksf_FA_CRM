@@ -1,4 +1,4 @@
-# FR-CRM-011-008 — External System Customer Attribute Requirements (WooCommerce & Square)
+# FR-CRM-011-009 — External System Customer Attribute Requirements (WooCommerce & Square)
 
 @BABOK Related: BR-CRM-011; FR-CRM-007-002; FR-CRM-011-001; NATIVE-FA-CONTACTS-REFERENCE.md
 Status: Draft — requirements captured
@@ -179,3 +179,9 @@ WooCommerce `company` maps to `0_cust_branch.br_name`.
 - `ksf_FA_Woocommerce/src/Woocommerce/CustomerExporter.php` — WooCommerce customer export implementation
 - `ksf_FA_Square/src/Pull/CustomerImporter.php` — Square customer import implementation
 - `ksf_FA_Square/src/Staging/SquareToDtoMapper.php` — Square → DTO mapping
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-008-map-external-customer-attributes.md`
+**Tests:** UAT-CRM-012

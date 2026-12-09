@@ -60,3 +60,10 @@ personal address — the directorship may carry its own contact card.
 7. The family axis and the organisational axis are distinguishable — a spouse
    membership of a household is not recorded as a directorship.
 8. Exactly one event record was written.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-011-party-account-lifecycle.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-011, FR-CRM-011-001, FR-CRM-011-007, FR-CRM-011-008
+**Tests:** UAT-CRM-010

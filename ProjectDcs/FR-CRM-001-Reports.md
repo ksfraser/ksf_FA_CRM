@@ -284,3 +284,9 @@ Multi-page work order:
 - `stock_master`
 - `locations`
 - `workcentres`
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-001.md`
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-001-005-produce-customer-and-sales-reports.md`
+**Tests:** UAT-CRM-013

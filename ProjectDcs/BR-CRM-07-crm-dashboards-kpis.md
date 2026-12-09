@@ -106,3 +106,9 @@ BR-HRM-08 pattern). Unit-tested: caller-supplied owner overridden by session.
   pattern), BR-COM-01 (resolver registry)
 - C7 gap; the CRM KPI surface that makes the other C-BR outputs usable at
   a glance.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-007-004-read-crm-dashboards-and-kpis.md`
+**Tests:** UAT-CRM-015

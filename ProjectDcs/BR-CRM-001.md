@@ -40,3 +40,9 @@ Provide comprehensive customer reporting with RBAC-based access control, plus su
 
 ### Status
 Draft - Design Complete
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-001-005-produce-customer-and-sales-reports.md`
+**Tests:** UAT-CRM-013

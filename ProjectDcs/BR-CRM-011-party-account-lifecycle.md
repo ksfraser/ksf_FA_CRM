@@ -81,7 +81,7 @@ reopened:
   does not replace it.
 
 **A refinement of the vocabulary, and it is an addition, not a redefinition.**
-`Contact_Ambiguity_Review_2026-10.md` ambiguity 1 ruled that *"contact" means a
+`~/Documents/ksf_Architecture_Docs/Contact_Ambiguity_Review_2026-10.md` ambiguity 1 ruled that *"contact" means a
 person, and only a person*. This BR keeps that ruling and adds one distinction
 **above** it: one human being may be recorded by more than one contact record.
 The human being is the **PERSON**; the role-scoped record is a **CARD**. This
@@ -211,3 +211,9 @@ The business requires:
   `~/Documents/ksf_Architecture_Docs/Party_Account_Model_2026-10.md`, with
   requirement ids `BR-COM-010` / `FR-COM-010-001…014` / `UC-COM-010-001…007`
   proposed in its §7.2 and **not yet written**.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-011-001-merge-two-accounts-on-marriage.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-002-split-a-household-account-on-divorce.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-003-spin-off-and-sell-a-subsidiary.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-004-promote-a-family-member-to-their-own-account.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-005-soft-link-two-related-accounts.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-006-associate-a-person-with-an-organisation.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-007-clone-a-contact-card-for-a-second-role.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-011-008-map-external-customer-attributes.md`
+**Tests:** UAT-CRM-004, UAT-CRM-005, UAT-CRM-006, UAT-CRM-007, UAT-CRM-008, UAT-CRM-009, UAT-CRM-010, UAT-CRM-011, UAT-CRM-012

@@ -163,3 +163,9 @@ Send path: fill template → SMTP send → `add_communication(OUT)` row.
   (schema tokens), C5 (ticket action + reply templates), C2 (campaign sends
   reuse SMTP path), C8 (activities chain from IN/OUT mail)
 - C3 gap; the mailbox-of-record foundation for C2/C5.
+
+## Relationships
+
+**Parent:** _none_
+**Use Cases:** `ksf_FA_CRM/ProjectDcs/UC-CRM-002-001-integrate-email-imap-smtp.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-004-001-run-a-marketing-campaign.md`, `ksf_FA_CRM/ProjectDcs/UC-CRM-005-001-work-a-helpdesk-ticket.md`
+**Tests:** UAT-CRM-016

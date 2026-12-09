@@ -52,3 +52,10 @@ business address — on the account's consent.
 5. A family account's consent never makes a family member eligible.
 6. Every negative result is accompanied by a human-readable reason.
 7. A `service` send to a non-marketing contact is still permitted.
+
+## Relationships
+
+**Parent:** `ksf_FA_CRM/ProjectDcs/BR-CRM-09-account-classification-and-consent.md`
+**Children:** _none_
+**Requirements covered:** BR-CRM-09, FR-CRM-004-002, FR-CRM-007-002, FR-CRM-007-004
+**Tests:** UAT-CRM-002, UAT-CRM-003
