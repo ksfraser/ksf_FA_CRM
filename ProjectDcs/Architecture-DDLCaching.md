@@ -33,7 +33,7 @@ A future `CrudUI` component can consume this metadata to render table views
 and add/edit forms generically. **Not implemented now** — the metadata
 exists as documentation and a structural contract.
 
-See `FR-006-007_field-metadata-structure.md` for the full schema.
+See `ksf_FA_ProjectManagement/ProjectDcs/FR-006-007_field-metadata-structure.md` for the full schema.
 
 ## Architecture Layers
 
