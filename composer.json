@@ -16,9 +16,9 @@
         "phpunit/phpunit": "^9.6"
     },
     "autoload": {
-        "psr-4": {
-            "ksfraser\\FrontAccounting\\CRM\\": "src/FrontAccounting/CRM/"
-        }
+"psr-4": {
+        "Ksfraser\\FrontAccounting\\CRM\\": "src/FrontAccounting/CRM/"
+    }
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
