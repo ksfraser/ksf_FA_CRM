@@ -64,7 +64,7 @@ $path_to_root = "../..";
 // normalisation, ui.inc already loaded below).
 $frontController = new \ksfraser\FrontAccounting\CRM\App\CrmFrontController(
     new \ksfraser\FrontAccounting\CRM\App\CrmAppShell(),
-    'SA_CRM_DASHBOARD',
+    'SA_KSF_CRM_DASHBOARD',
     $path_to_root
 );
 
