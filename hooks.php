@@ -17,7 +17,9 @@ if (file_exists(__DIR__ . '/bootstrap.php')) {
     require_once __DIR__ . '/bootstrap.php';
 }
 
-define('SS_KSF_CRM', 114 << 8);
+if (!defined('SS_KSF_CRM')) {
+    define('SS_KSF_CRM', 114 << 8);
+}
 
 require_once dirname(__FILE__) . '/includes/crm_tags.inc';
 
