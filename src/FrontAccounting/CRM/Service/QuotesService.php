@@ -10,7 +10,8 @@ use ksfraser\FrontAccounting\CRM\Repository\QuotesRepository;
  * QuotesService — DAO-backed service for the CRM Quotes (header) tab.
  *
  * Adds quote lifecycle enforcement and accept→sales-order conversion
- * (BR-CRM-03).
+ * (BR-CRM-03). Convert-to-order uses ksf_FA_NativeResponder
+ * (FaSalesOrderNative::CREATE_SALES_ORDER) with a direct SQL fallback.
  *
  * PHP 7.3 compatible.
  *
@@ -86,7 +87,13 @@ class QuotesService
         $items = $this->repo->findItemsByQuoteId($id);
         $gaps = [];
 
-        $orderNo = $this->createSalesOrder($quote);
+        // Try native FA responder first (ksf_FA_NativeResponder FaSalesOrderNative::CREATE_SALES_ORDER)
+        $orderNo = $this->createSalesOrderViaNativeResponder($quote);
+
+        // Fall back to direct SQL if native responder unavailable or failed
+        if ($orderNo <= 0) {
+            $orderNo = $this->createSalesOrder($quote);
+        }
 
         $orderTotal = 0.0;
         foreach ($items as $item) {
@@ -115,6 +122,88 @@ class QuotesService
         return ['success' => true, 'trans_no' => $orderNo, 'gaps' => $gaps];
     }
 
+    /**
+     * Create a 0_sales_orders row via ksf_FA_NativeResponder (CREATE_SALES_ORDER).
+     *
+     * Builds a DTO with an 'order' property containing sales order fields and
+     * dispatches hook_invoke_first('ksf_FA_NativeResponder', 'CREATE_SALES_ORDER', ...).
+     * Falls back to returning 0 if the responder is unavailable or returns an error,
+     * so the caller can fall back to direct SQL.
+     *
+     * @param array $quote
+     * @return int New order_no, or 0 on failure/not available
+     */
+    private function createSalesOrderViaNativeResponder(array $quote): int
+    {
+        if (!function_exists('hook_invoke_first')) {
+            return 0;
+        }
+
+        $debtorNo = (int) ($quote['debtor_no'] ?? 0);
+        $ref = $quote['quote_no'] ?? '';
+        $notes = $quote['notes'] ?? '';
+        $total = (float) ($quote['total'] ?? 0);
+        $orderDate = $quote['quote_date'] ?? date('Y-m-d');
+        $deliveryDate = $quote['valid_until'] ?? date('Y-m-d');
+
+        $order = new \stdClass();
+        $order->customer_id = $debtorNo;
+        $order->trans_type = 30;
+        $order->type = 0;
+        $order->branch_code = 1;
+        $order->reference = $ref;
+        $order->customer_ref = $ref;
+        $order->comments = $notes;
+        $order->ord_date = $orderDate;
+        $order->order_type = 1;
+        $order->ship_via = 1;
+        $order->delivery_address = '';
+        $order->contact_phone = '';
+        $order->contact_email = '';
+        $order->deliver_to = '';
+        $order->freight_cost = 0.0;
+        $order->from_stk_loc = '';
+        $order->delivery_date = $deliveryDate;
+        $order->payment_terms = null;
+        $order->total = $total;
+        $order->prep_amount = 0.0;
+        $order->alloc = 0.0;
+
+        $dto = new \stdClass();
+        $dto->order = $order;
+
+        $result = hook_invoke_first('ksf_FA_NativeResponder', 'CREATE_SALES_ORDER', $dto, array());
+
+        if ($result === null) {
+            return 0;
+        }
+
+        // result is a ResponseEnvelope; check if successful
+        if (isset($result->isError) && $result->isError) {
+            return 0;
+        }
+
+        // Try to extract order_no from various result shapes
+        $data = $result->data ?? null;
+        if (is_array($data) && isset($data[0])) {
+            return (int) $data[0];
+        }
+        if (is_object($data) && isset($data->order_no)) {
+            return (int) $data->order_no;
+        }
+        if (is_array($data) && isset($data['order_no'])) {
+            return (int) $data['order_no'];
+        }
+
+        return 0;
+    }
+
+    /**
+     * Create a 0_sales_orders row via direct SQL (fallback path).
+     *
+     * @param array $quote
+     * @return int New order_no, or 0 on failure
+     */
     private function createSalesOrder(array $quote): int
     {
         $debtorNo = (int) ($quote['debtor_no'] ?? 0);
@@ -182,7 +271,7 @@ class QuotesService
     {
         $sql = 'UPDATE ' . TB_PREF . 'ksf_crm_opportunities
             SET status = \'won\'
-            WHERE id = ' . (int) $opportunityId . ' AND status <> \'won\'';
+            WHERE id = ' . (int) $opportunityId . ' AND status <> \'won\'}';
         $this->repo->dbQuery($sql);
     }
 
