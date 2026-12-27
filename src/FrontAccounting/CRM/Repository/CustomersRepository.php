@@ -43,10 +43,13 @@ class CustomersRepository
             $where = " WHERE debtor_no LIKE '%$esc%' OR debtor_name LIKE '%$esc%'";
         }
 
-        $sql = "SELECT debtor_no, debtor_name, curr_code"
-            . " FROM " . TB_PREF . "debtors_master"
+        $sql = "SELECT dm.debtor_no, dm.debtor_name, dm.curr_code,
+                   c.classification
+            FROM " . TB_PREF . "debtors_master dm"
+            . " LEFT JOIN " . TB_PREF . "ksf_crm_customer_classification c
+                ON dm.debtor_no = c.debtor_no"
             . $where
-            . " ORDER BY debtor_name"
+            . " ORDER BY dm.debtor_name"
             . " LIMIT $perPage OFFSET $offset";
 
         return $this->dbFetchAll($this->dbQuery($sql));

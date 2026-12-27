@@ -123,7 +123,7 @@ $th = array(_("Person"), _("Account"), _("Role"), _("Primary"), _("Start"), _("E
 table_header($th);
 
 $sql = "SELECT r.*,
-    CONCAT(p.first_name, ' ', p.last_name) AS person_name,
+    p.name AS person_name,
     d.name AS account_name
     FROM " . TB_PREF . "ksf_crm_person_account_roles r
     LEFT JOIN " . TB_PREF . "crm_persons p ON r.person_id = p.id

@@ -637,6 +637,172 @@ class hooks_ksf_FA_CRM extends hooks {
 
         $data['customer_ids'] = $customerIds;
     }
+
+    // ─── Customer Note → Meeting hook responders (BR-CRM-015) ────────────
+
+    /**
+     * customer_note_before_save — pre-save hook for customer notes.
+     * Insurance submodule can trap this to convert notes into meeting records.
+     *
+     * Payload in:  ['module' => 'customer_note', 'debtor_no' => ..., 'note_text' => ..., 'note_subject' => ..., 'note_date' => ..., 'contact_id' => ..., 'user_id' => ...]
+     * Payload out: ['convert_to_meeting' => bool, 'meeting_data' => array]
+     *
+     * @param array &$data Modified by reference
+     * @param array|null $opts
+     * @return void
+     */
+    public function customer_note_before_save(&$data, $opts = null)
+    {
+        if (!isset($data['module']) || $data['module'] !== 'customer_note') {
+            return null;
+        }
+        if (!isset($data['debtor_no'])) {
+            $data['error'] = 'customer_note_before_save requires data[debtor_no]';
+            return null;
+        }
+        if (!isset($data['note_text'])) {
+            $data['error'] = 'customer_note_before_save requires data[note_text]';
+            return null;
+        }
+
+        $this->logNoteAction('customer_note_before_save', $data);
+
+        // Auto-convert notes containing date/time references to meetings
+        $noteText = $data['note_text'] ?? '';
+        $noteSubject = $data['note_subject'] ?? '';
+        $combinedText = $noteSubject . ' ' . $noteText;
+
+        // Simple heuristic: if note contains date-like patterns, flag for meeting conversion
+        $data['convert_to_meeting'] = $this->_looksLikeMeetingNote($combinedText);
+
+        if ($data['convert_to_meeting']) {
+            $data['meeting_data'] = array(
+                'meeting_name' => $noteSubject ?: _('Customer Note Follow-up'),
+                'description' => $noteText,
+                'debtor_no' => $data['debtor_no'],
+                'contact_id' => isset($data['contact_id']) ? (int)$data['contact_id'] : null,
+                'module' => 'customer_note',
+                'note_date' => isset($data['note_date']) ? $data['note_date'] : null,
+            );
+        }
+
+        $this->logNoteAction('customer_note_before_save_complete', $data);
+    }
+
+    /**
+     * customer_note_after_save — post-save hook for customer notes.
+     * Logs the conversion and triggers workflow actions.
+     *
+     * Payload in:  ['module' => 'customer_note', 'debtor_no' => ..., 'note_id' => ..., 'note_text' => ..., 'convert_to_meeting' => bool, 'meeting_data' => array, 'user_id' => ...]
+     * Payload out: ['meeting_id' => int|null]
+     *
+     * @param array &$data Modified by reference
+     * @param array|null $opts
+     * @return void
+     */
+    public function customer_note_after_save(&$data, $opts = null)
+    {
+        if (!isset($data['module']) || $data['module'] !== 'customer_note') {
+            return null;
+        }
+        if (!isset($data['debtor_no'])) {
+            $data['error'] = 'customer_note_after_save requires data[debtor_no]';
+            return null;
+        }
+
+        $debtorNo = (string)$data['debtor_no'];
+        $noteText = $data['note_text'] ?? '';
+        $noteSubject = $data['note_subject'] ?? '';
+
+        $this->logNoteAction('customer_note_after_save', $data);
+
+        // If flagged for meeting conversion, create a meeting record
+        if (!empty($data['convert_to_meeting']) && !empty($data['meeting_data'])) {
+            $meetingData = $data['meeting_data'];
+
+            // Use ksf_FA_CRM_Meetings service if available
+            $meetingServiceAutoload = dirname(__FILE__) . '/../ksf_FA_CRM_Meetings/vendor/autoload.php';
+            if (file_exists($meetingServiceAutoload)) {
+                require_once $meetingServiceAutoload;
+                $meetingService = new \Ksfraser\FrontAccounting\CRM\Meetings\Service\MeetingsService();
+
+                $meetingData['debtor_no'] = $debtorNo;
+                if (empty($meetingData['meeting_name'])) {
+                    $meetingData['meeting_name'] = $noteSubject ?: _('Customer Note Follow-up');
+                }
+                if (empty($meetingData['description'])) {
+                    $meetingData['description'] = $noteText;
+                }
+                if (empty($meetingData['status'])) {
+                    $meetingData['status'] = 'planned';
+                }
+                if (empty($meetingData['priority'])) {
+                    $meetingData['priority'] = 'normal';
+                }
+
+                $meetingId = $meetingService->create($meetingData);
+                if ($meetingId) {
+                    $data['meeting_id'] = $meetingId;
+                    $data['meeting_created'] = true;
+
+                    $this->logNoteAction('customer_note_meeting_created', array_merge($data, ['meeting_id' => $meetingId]));
+                }
+            }
+        }
+
+        $this->logNoteAction('customer_note_after_save_complete', $data);
+    }
+
+    /**
+     * Heuristic: detect if a note text looks like it should become a meeting.
+     * Looks for date patterns, time patterns, or explicit meeting keywords.
+     *
+     * @param string $text
+     * @return bool
+     */
+    private function _looksLikeMeetingNote(string $text): bool
+    {
+        $text = strtolower($text);
+
+        // Explicit meeting keywords
+        $meetingKeywords = array('meet', 'appointment', 'meeting', 'call', 'schedule', 'appointment', 'discuss', 'review');
+        foreach ($meetingKeywords as $keyword) {
+            if (strpos($text, $keyword) !== false) {
+                return true;
+            }
+        }
+
+        // Date patterns (simple: YYYY-MM-DD or DD/MM/YYYY)
+        if (preg_match('/\d{4}-\d{2}-\d{2}/', $text)) {
+            return true;
+        }
+        if (preg_match('/\d{1,2}\/\d{1,2}\/\d{4}/', $text)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Log note actions via ksf_FA_Logging.
+     *
+     * @param string $action
+     * @param array $data
+     * @return void
+     */
+    private function logNoteAction(string $action, array $data)
+    {
+        $payload = array(
+            'module'   => $this->module_name,
+            'level'    => 'info',
+            'message'  => 'Customer note action: ' . $action,
+            'context'  => $data,
+            'user_id'  => isset($data['user_id']) ? (int)$data['user_id'] : 0,
+        );
+        if (function_exists('hook_invoke_all')) {
+            hook_invoke_all('ksf_log', $payload);
+        }
+    }
 }
 
 class crm_app extends application {

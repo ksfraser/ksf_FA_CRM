@@ -57,7 +57,7 @@ function all_life_event_types() {
 }
 
 function get_person_name($person_id) {
-    $sql = "SELECT CONCAT(first_name, ' ', last_name) FROM " . TB_PREF . "crm_persons WHERE id = " . db_escape($person_id);
+    $sql = "SELECT name FROM " . TB_PREF . "crm_persons WHERE id = " . db_escape($person_id);
     $result = db_query($sql, "could not get person name");
     $row = db_fetch_row($result);
     return $row ? $row[0] : _("Unknown");
@@ -109,8 +109,8 @@ function delete_contact_relationship($id) {
 
 function get_contact_relationships_for_person($person_id) {
     $sql = "SELECT r.*,
-        p_a.first_name AS a_first, p_a.last_name AS a_last,
-        p_b.first_name AS b_first, p_b.last_name AS b_last
+        p_a.name AS a_name,
+        p_b.name AS b_name
         FROM " . TB_PREF . "ksf_crm_contact_relationships r
         LEFT JOIN " . TB_PREF . "crm_persons p_a ON r.person_a_id = p_a.id
         LEFT JOIN " . TB_PREF . "crm_persons p_b ON r.person_b_id = p_b.id
@@ -121,8 +121,7 @@ function get_contact_relationships_for_person($person_id) {
 }
 
 function get_contact_persons_selector() {
-    $sql = "SELECT id, CONCAT(first_name, ' ', last_name) AS name
-        FROM " . TB_PREF . "crm_persons WHERE !inactive ORDER BY last_name, first_name";
+    $sql = "SELECT id, name FROM " . TB_PREF . "crm_persons WHERE !inactive ORDER BY name, name2";
     $result = db_query($sql, "could not get persons list");
     $persons = array();
     while ($row = db_fetch($result)) {
@@ -225,7 +224,7 @@ function get_roles_for_person($person_id) {
 }
 
 function get_roles_for_account($debtor_no) {
-    $sql = "SELECT r.*, CONCAT(p.first_name, ' ', p.last_name) AS person_name
+    $sql = "SELECT r.*, p.name AS person_name
         FROM " . TB_PREF . "ksf_crm_person_account_roles r
         LEFT JOIN " . TB_PREF . "crm_persons p ON r.person_id = p.id
         WHERE r.debtor_no = " . db_escape($debtor_no) . "

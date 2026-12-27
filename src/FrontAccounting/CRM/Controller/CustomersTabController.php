@@ -144,6 +144,7 @@ class CustomersTabController extends AbstractTabController
         $th('Customer #');
         $th('Name');
         $th('Currency');
+        $th('Classification');
         $th('Actions');
         echo '</tr>';
 
@@ -164,6 +165,7 @@ class CustomersTabController extends AbstractTabController
             echo '<td>' . htmlspecialchars($debtorNo, ENT_QUOTES) . '</td>';
             echo '<td>' . htmlspecialchars($name, ENT_QUOTES) . '</td>';
             echo '<td>' . htmlspecialchars($curr, ENT_QUOTES) . '</td>';
+            echo '<td>' . htmlspecialchars(isset($row['classification']) ? $row['classification'] : '-', ENT_QUOTES) . '</td>';
             echo '<td><a href="' . htmlspecialchars($editUrl, ENT_QUOTES) . '" target="_blank">'
                 . htmlspecialchars($this->localise('Edit'), ENT_QUOTES) . '</a></td>';
             echo '</tr>';
