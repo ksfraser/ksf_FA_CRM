@@ -9,6 +9,9 @@ use ksfraser\FrontAccounting\CRM\Repository\QuotesRepository;
 /**
  * QuotesService — DAO-backed service for the CRM Quotes (header) tab.
  *
+ * Adds quote lifecycle enforcement and accept→sales-order conversion
+ * (BR-CRM-03).
+ *
  * PHP 7.3 compatible.
  *
  * @package ksf_FA_CRM
@@ -38,11 +41,18 @@ class QuotesService
 
     public function create(array $data): int
     {
+        if (empty($data['quote_date'])) {
+            $data['quote_date'] = date('Y-m-d');
+        }
+        if (empty($data['quote_no'])) {
+            $data['quote_no'] = '';
+        }
         return $this->repo->save($data);
     }
 
     public function update(int $id, array $data): void
     {
+        unset($data['quote_no']);
         $this->repo->update($id, $data);
     }
 
@@ -56,12 +66,126 @@ class QuotesService
         return $this->repo->customerOptions();
     }
 
-    /**
-     * Field metadata for the Quotes tab (FR-006-007 schema).
-     *
-     * @return array
-     * @since 1.0.0
-     */
+    public function convertQuote(int $id): array
+    {
+        $quote = $this->getById($id);
+        if (!$quote) {
+            return ['success' => false, 'error' => 'Quote not found'];
+        }
+        if ((int) ($quote['converted'] ?? 0) === 1) {
+            return ['success' => false, 'error' => 'Already converted', 'skipped' => true];
+        }
+        if ($quote['status'] !== 'accepted') {
+            return ['success' => false, 'error' => 'Quote not accepted'];
+        }
+        if ($quote['valid_until'] !== null && $quote['valid_until'] !== ''
+            && $quote['valid_until'] < date('Y-m-d')) {
+            return ['success' => false, 'error' => 'Quote expired'];
+        }
+
+        $items = $this->repo->findItemsByQuoteId($id);
+        $gaps = [];
+
+        $orderNo = $this->createSalesOrder($quote);
+
+        $orderTotal = 0.0;
+        foreach ($items as $item) {
+            $stkCode = $this->resolveStockCode($item['item_description'] ?? '');
+            if ($stkCode === null) {
+                $gaps[] = $item['item_description'];
+                continue;
+            }
+            $this->createSalesOrderDetail($orderNo, $item, $stkCode);
+            $orderTotal += (float) ($item['line_total'] ?? 0);
+        }
+
+        if ($orderNo > 0) {
+            $sql = "UPDATE " . TB_PREF . "0_sales_orders
+                SET total = " . $this->repo->numVal($orderTotal) . "
+                WHERE order_no = " . (int) $orderNo;
+            $this->repo->dbQuery($sql);
+        }
+
+        $this->repo->markConverted($id, $orderNo, $gaps);
+
+        if (!empty($quote['opportunity_id'])) {
+            $this->transitionOpportunityToWon((int) $quote['opportunity_id']);
+        }
+
+        return ['success' => true, 'trans_no' => $orderNo, 'gaps' => $gaps];
+    }
+
+    private function createSalesOrder(array $quote): int
+    {
+        $debtorNo = (int) ($quote['debtor_no'] ?? 0);
+        $ref = $quote['quote_no'] ?? '';
+        $notes = $quote['notes'] ?? '';
+        $total = (float) ($quote['total'] ?? 0);
+        $orderDate = $quote['quote_date'] ?? date('Y-m-d');
+        $deliveryDate = $quote['valid_until'] ?? date('Y-m-d');
+
+        $sql = 'INSERT INTO ' . TB_PREF . '0_sales_orders
+            (trans_type, type, debtor_no, branch_code, reference, customer_ref,
+             comments, ord_date, order_type, ship_via, delivery_address,
+             contact_phone, contact_email, deliver_to, freight_cost,
+             from_stk_loc, delivery_date, payment_terms, total, prep_amount, alloc)
+            VALUES (
+                30, 0, ' . $debtorNo . ', 1,
+                ' . $this->repo->escape($ref) . ',
+                ' . $this->repo->escape($ref) . ',
+                ' . $this->repo->escape($notes) . ',
+                ' . $this->repo->escape($orderDate) . ',
+                1, 1, "",
+                ' . $this->repo->escape('') . ',
+                ' . $this->repo->escape('') . ',
+                ' . $this->repo->escape('') . ',
+                0, "", ' . $this->repo->escape($deliveryDate) . ',
+                NULL, ' . $this->repo->numVal($total) . ', 0, 0)';
+        $this->repo->dbQuery($sql);
+        return (int) $this->repo->dbInsertId();
+    }
+
+    private function createSalesOrderDetail(int $orderNo, array $item, string $stkCode): void
+    {
+        $qty = (float) ($item['quantity'] ?? 1);
+        $price = (float) ($item['unit_price'] ?? 0);
+        $discount = (float) ($item['discount_percent'] ?? 0);
+        $desc = $item['item_description'] ?? '';
+
+        $sql = 'INSERT INTO ' . TB_PREF . '0_sales_order_details
+            (order_no, trans_type, stk_code, description, qty_sent, unit_price,
+             quantity, invoiced, discount_percent)
+            VALUES (
+                ' . (int) $orderNo . ', 30,
+                ' . $this->repo->escape($stkCode) . ',
+                ' . $this->repo->escape($desc) . ',
+                0, ' . $this->repo->numVal($price) . ',
+                ' . $this->repo->numVal($qty) . ',
+                0, ' . $this->repo->numVal($discount) . ')';
+        $this->repo->dbQuery($sql);
+    }
+
+    private function resolveStockCode(string $description)
+    {
+        if ($description === '') {
+            return null;
+        }
+        $sql = 'SELECT stock_id FROM ' . TB_PREF . 'stock_master
+            WHERE description = ' . $this->repo->escape($description) . '
+            LIMIT 1';
+        $result = $this->repo->dbQuery($sql);
+        $row = $this->repo->dbFetchRow($result);
+        return $row ? $row[0] : null;
+    }
+
+    private function transitionOpportunityToWon(int $opportunityId): void
+    {
+        $sql = 'UPDATE ' . TB_PREF . 'ksf_crm_opportunities
+            SET status = \'won\'
+            WHERE id = ' . (int) $opportunityId . ' AND status <> \'won\'';
+        $this->repo->dbQuery($sql);
+    }
+
     public static function getFieldMetadata(): array
     {
         return [
@@ -143,7 +267,6 @@ class QuotesService
         ];
     }
 
-    /** @return array<string,string> quote status options */
     public static function statusOptions(): array
     {
         return [

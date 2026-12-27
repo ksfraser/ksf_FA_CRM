@@ -138,4 +138,37 @@ class QuotesRepository
         }
         return $out;
     }
+
+    /**
+     * Get line items for a quote.
+     *
+     * @param int $quoteId
+     * @return array<int, array<string, mixed>>
+     */
+    public function findItemsByQuoteId(int $quoteId): array
+    {
+        $sql = "SELECT * FROM " . TB_PREF . "ksf_crm_quote_items"
+            . " WHERE quote_id = " . $this->intVal($quoteId)
+            . " ORDER BY line_number, id";
+        return $this->dbFetchAll($this->dbQuery($sql));
+    }
+
+    /**
+     * Mark a quote as converted to a sales order.
+     *
+     * @param int $id
+     * @param int $transNo
+     * @param array<string> $gaps
+     */
+    public function markConverted(int $id, int $transNo, array $gaps): void
+    {
+        $gapsJson = json_encode($gaps);
+        $sql = "UPDATE " . TB_PREF . $this->table . "
+            SET converted = 1,
+                converted_at = NOW(),
+                converted_trans_no = " . $this->intVal($transNo) . ",
+                conversion_gaps = " . $this->escape($gapsJson) . "
+            WHERE id = " . $this->intVal($id);
+        $this->dbQuery($sql);
+    }
 }
