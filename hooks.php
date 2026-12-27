@@ -76,6 +76,23 @@ class hooks_ksf_FA_CRM extends hooks {
         $security_areas['SA_KSF_CRM_CONTACT_RELATIONSHIPS'] = array(SS_KSF_CRM | 19, _("Contact Relationships"));
         $security_areas['SA_KSF_CRM_REPORTS'] = array(SS_KSF_CRM | 20, _("CRM Reports"));
 
+        // Canonical SA_CRM_* areas referenced by CrmAppShell core tabs
+        // (ProjectDcs/Architecture.md §3). Alias bits shared with the
+        // SA_KSF_CRM_* names above where the bit is identical.
+        $security_areas['SA_CRM_COMMUNICATION'] = array(SS_KSF_CRM | 4, _("CRM Communications"));
+        $security_areas['SA_CRM_LEAD'] = array(SS_KSF_CRM | 8, _("CRM Leads"));
+        $security_areas['SA_CRM_QUOTE'] = array(SS_KSF_CRM | 9, _("CRM Quotes"));
+        $security_areas['SA_CRM_REALM'] = array(SS_KSF_CRM | 10, _("CRM Realms"));
+        $security_areas['SA_CRM_MEETING'] = array(SS_KSF_CRM | 11, _("CRM Meetings"));
+        $security_areas['SA_CRM_DASHBOARD'] = array(SS_KSF_CRM | 1, _("CRM Dashboard"));
+        $security_areas['SA_CRM_CUSTOMER'] = array(SS_KSF_CRM | 2, _("CRM Customers"));
+        $security_areas['SA_CRM_OPPORTUNITY'] = array(SS_KSF_CRM | 3, _("CRM Opportunities"));
+        $security_areas['SA_CRM_SETUP'] = array(SS_KSF_CRM | 5, _("CRM Setup"));
+        $security_areas['SA_CUSTOMER_TYPE'] = array(SS_KSF_CRM | 6, _("Customer Types"));
+        $security_areas['SA_CRM_EMAIL_ACCOUNT'] = array(SS_KSF_CRM | 12, _("CRM Email Accounts"));
+        $security_areas['SA_CRM_TAGS'] = array(SS_KSF_CRM | 13, _("CRM Tags"));
+        $security_areas['SA_CRM_CONTACT_RELATIONSHIPS'] = array(SS_KSF_CRM | 14, _("Contact Relationships"));
+
         return array($security_areas, $security_sections);
     }
 
@@ -137,6 +154,7 @@ class hooks_ksf_FA_CRM extends hooks {
             'ksf_crm_meeting_attendees.sql'    => array('ksf_crm_meeting_attendees'),
             'ksf_crm_option_lists.sql'         => array('ksf_crm_option_lists'),
             'retag_contact_types.sql'          => array('ksf_contact_types'),
+            'ksf_crm_rbac_ownership_migration.sql' => array('ksf_crm_leads', 'owned_by_person_id'),
         );
         $ok = $this->update_databases($company, $updates, $check_only);
 
@@ -368,9 +386,15 @@ class hooks_ksf_FA_CRM extends hooks {
         chdir($module_dir);
         $output = array();
         $return_code = 0;
-        exec('composer install --no-interaction --prefer-dist 2>&1', $output, $return_code);
+        exec('composer install --no-dev --no-interaction --prefer-dist 2>&1', $output, $return_code);
         if ($return_code !== 0) {
-            error_log('ksf_FA_CRM: composer install failed: ' . implode("\n", $output));
+            if (function_exists('hook_invoke_all')) {
+                hook_invoke_all('ksf_log', [
+                    'module' => $this->module_name,
+                    'level' => 'error',
+                    'message' => 'ksf_FA_CRM: composer install failed: ' . implode("\n", $output),
+                ]);
+            }
         }
     }
 
@@ -639,6 +663,9 @@ class crm_app extends application {
              ->addItem('tags',              _("Tags"),              MENU_SETTINGS);
 
         $menu->registerWithApp($this, 'SA_KSF_CRM_DASHBOARD');
+
+        $this->add_rapp_function(0, _("RBAC Record Ownership"),
+            'modules/ksf_FA_CRM/index.php?view=rbac_ownership', 'SA_KSF_CRM_SETUP');
 
         $this->add_extensions();
     }

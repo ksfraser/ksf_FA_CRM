@@ -248,7 +248,13 @@ class EmailImportService
         if (isset($email_data['ics_attachments'])) {
             $processed_meetings = $this->processICSAttachments($email_data);
             if (!empty($processed_meetings)) {
-                error_log("Processed " . count($processed_meetings) . " meetings from ICS attachments in email: " . $email_data['subject']);
+                if (function_exists('hook_invoke_all')) {
+                    hook_invoke_all('ksf_log', [
+                        'module' => 'ksf_FA_CRM',
+                        'level' => 'error',
+                        'message' => "Processed " . count($processed_meetings) . " meetings from ICS attachments in email: " . $email_data['subject'],
+                    ]);
+                }
             }
         }
 
