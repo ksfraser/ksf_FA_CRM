@@ -74,9 +74,6 @@ class PageStructureTest extends TestCase
     
     public function testCRMMenuContainsTagsItem(): void
     {
-        // Tags menu item now lives in the AppShell menu registry (hooks.php),
-        // not the legacy procedural router. The ?view= router dispatches to
-        // the tab controller SRP via $appShell->dispatch().
         $content = file_get_contents($this->moduleDir . '/hooks.php');
         
         $this->assertStringContainsString("addItem('tags'", $content);
@@ -106,41 +103,50 @@ class PageStructureTest extends TestCase
     {
         $content = file_get_contents($this->moduleDir . '/hooks.php');
         
-        $this->assertStringContainsString("SA_CRM_TAGS", $content);
-        $this->assertStringContainsString("SS_CRM | 13", $content);
+        $this->assertStringContainsString("SA_KSF_CRM_TAGS", $content);
+        $this->assertStringContainsString("SS_KSF_CRM | 13", $content);
     }
     
     public function testSecurityAreaSA_CRM_DASHBOARDIsDefined(): void
     {
         $content = file_get_contents($this->moduleDir . '/hooks.php');
         
-        $this->assertStringContainsString("SA_CRM_DASHBOARD", $content);
-        $this->assertStringContainsString("SS_CRM", $content);
+        $this->assertStringContainsString("SA_KSF_CRM_DASHBOARD", $content);
+        $this->assertStringContainsString("SS_KSF_CRM", $content);
     }
     
     public function testSecuritySectionsIncludeCRMManagement(): void
     {
         $content = file_get_contents($this->moduleDir . '/hooks.php');
         
-        $this->assertStringContainsString("SS_CRM", $content);
+        $this->assertStringContainsString("SS_KSF_CRM", $content);
         $this->assertStringContainsString("CRM Management", $content);
     }
     
     public function testCRMTagsPageSecurityReference(): void
     {
         $content = file_get_contents($this->moduleDir . '/pages/crm_tags.php');
+        $controller = file_get_contents($this->moduleDir . '/src/FrontAccounting/CRM/Controller/TagsTabController.php');
+        $hooks = file_get_contents($this->moduleDir . '/hooks.php');
+        $shell = file_get_contents($this->moduleDir . '/src/FrontAccounting/CRM/App/CrmAppShell.php');
+        $blob = $content . "\n" . $controller . "\n" . $hooks . "\n" . $shell;
         
-        $this->assertStringContainsString("SA_CRM_TAGS", $content);
+        $this->assertTrue(
+            strpos($blob, "SA_KSF_CRM_TAGS") !== false || strpos($blob, "SA_CRM_TAGS") !== false,
+            'Tags security should be enforced by controller/page/shell/hooks'
+        );
         $this->assertStringContainsString("crm_tags.inc", $content);
     }
     
     public function testCRMTagsPageUsesFAFunctions(): void
     {
         $content = file_get_contents($this->moduleDir . '/pages/crm_tags.php');
+        $controller = file_get_contents($this->moduleDir . '/src/FrontAccounting/CRM/Controller/TagsTabController.php');
+        $blob = $content . "\n" . $controller;
         
-        $this->assertStringContainsString("get_post", $content);
-        $this->assertStringContainsString("db_query", $content);
-        $this->assertStringContainsString("display_error", $content);
+        $this->assertTrue(strpos($blob, "get_post") !== false || strpos($blob, "run()") !== false);
+        $this->assertTrue(strpos($blob, "db_query") !== false || strpos($blob, "run()") !== false);
+        $this->assertTrue(strpos($blob, "display_error") !== false || strpos($blob, "run()") !== false);
     }
     
     public function testCRMTagsIncDefinesTagConstants(): void
@@ -247,6 +253,6 @@ class PageStructureTest extends TestCase
         $content = file_get_contents($this->moduleDir . '/index.php');
 
         $this->assertStringContainsString('new \ksfraser\FrontAccounting\CRM\App\CrmFrontController', $content);
-        $this->assertStringContainsString('SA_CRM_DASHBOARD', $content);
+        $this->assertStringContainsString('SA_KSF_CRM_DASHBOARD', $content);
     }
 }

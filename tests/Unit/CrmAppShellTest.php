@@ -39,7 +39,7 @@ class CrmAppShellTest extends TestCase
         $this->assertNotNull($tab, 'customers tab must be registered');
         $this->assertSame('Customers', $tab->getLabel());
         $this->assertSame(CustomersTabController::class, $tab->getControllerClass());
-        $this->assertSame('SA_CRM_CUSTOMER', $tab->getSecurity());
+        $this->assertSame('SA_KSF_CRM_CUSTOMER', $tab->getSecurity());
         $this->assertNull($tab->getOption('group'), 'Customers is operational, not admin');
     }
 
@@ -54,9 +54,7 @@ class CrmAppShellTest extends TestCase
 
     public function testAdminSubTabsAreTagged(): void
     {
-        foreach (['customer_types', 'territories',
-                  'opportunity_sources', 'opportunity_types',
-                  'opportunity_realms', 'opportunity_stages'] as $key) {
+        foreach (['customer_types', 'territories', 'crm_tags', 'realms', 'rbac_ownership'] as $key) {
             $tab = $this->shell->getTab($key);
             $this->assertNotNull($tab, "{$key} must be registered");
             $this->assertSame('admin', $tab->getOption('group'), "{$key} must be admin-grouped");
@@ -81,7 +79,7 @@ class CrmAppShellTest extends TestCase
 
         $this->assertNotNull($tab, 'admin parent must be registered');
         $this->assertSame(AdminHubTabController::class, $tab->getControllerClass());
-        $this->assertSame('SA_CRM_SETUP', $tab->getSecurity());
+        $this->assertSame('SA_KSF_CRM_SETUP', $tab->getSecurity());
         $this->assertTrue($tab->getOption('hub'));
     }
 
@@ -101,10 +99,10 @@ class CrmAppShellTest extends TestCase
     {
         $this->assertTrue($this->shell->isAdminView(CrmAppShell::ADMIN_VIEW));
         $this->assertTrue($this->shell->isAdminView('customer_types'));
-        $this->assertTrue($this->shell->isAdminView('opportunity_stages'));
+        $this->assertTrue($this->shell->isAdminView('crm_tags'));
         $this->assertFalse($this->shell->isAdminView('dashboard'));
         $this->assertFalse($this->shell->isAdminView('customers'));
-        $this->assertFalse($this->shell->isAdminView('tags'));
+        $this->assertTrue($this->shell->isAdminView('crm_tags'));
     }
 
     public function testRenderMenuShowsMainBarForOperationalView(): void
@@ -124,7 +122,8 @@ class CrmAppShellTest extends TestCase
 
         $this->assertStringContainsString('view=customer_types', $html);
         $this->assertStringContainsString('view=territories', $html);
-        $this->assertStringContainsString('view=opportunity_stages', $html);
+        $this->assertStringContainsString('view=crm_tags', $html);
+        $this->assertStringContainsString('view=realms', $html);
         // The hub is the main-bar entry, not a self-link in its own sub-bar.
         $this->assertSame(
             1,

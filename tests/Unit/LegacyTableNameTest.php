@@ -130,6 +130,10 @@ class LegacyTableNameTest extends TestCase
         $tables = array();
         foreach (glob($moduleDir . '/sql/ksf_crm_*.sql') ?: [] as $file) {
             $table = basename($file, '.sql');
+            $sql = (string) file_get_contents($file);
+            if (strpos($sql, 'CREATE TABLE') === false) {
+                continue; // migration/alter-only script
+            }
             $tables[$table] = [$table];
         }
 
